@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ember & Ash Coffee — Small Batch Roasters, Portland</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --cream: #f9f6f1;
+            --charcoal: #2a2520;
+            --rust: #c45f3c;
+            --sage: #7a8a6f;
+            --tan: #d4c5b0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--cream);
+            color: var(--charcoal);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .nav {
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 100;
+        }
+
+        .logo {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.4rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--charcoal);
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--rust);
+        }
+
+        .hero {
+            padding: 3rem 2rem 4rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        h1 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 4rem;
+            line-height: 1.1;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.03em;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: #5a534d;
+            margin-bottom: 2rem;
+            max-width: 500px;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2.5rem;
+        }
+
+        .btn {
+            padding: 0.9rem 2rem;
+            text-decoration: none;
+            font-weight: 500;
+            border-radius: 2px;
+            transition: all 0.3s;
+            display: inline-block;
+            font-size: 0.95rem;
+        }
+
+        .btn-primary {
+            background: var(--rust);
+            color: white;
+            border: 2px solid var(--rust);
+        }
+
+        .btn-primary:hover {
+            background: #a84d2f;
+            border-color: #a84d2f;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--charcoal);
+            border: 2px solid var(--charcoal);
+        }
+
+        .btn-secondary:hover {
+            background: var(--charcoal);
+            color: var(--cream);
+        }
+
+        .hero-image {
+            position: relative;
+            height: 450px;
+        }
+
+        .coffee-bag {
+            position: absolute;
+            width: 280px;
+            height: 380px;
+            background: linear-gradient(135deg, var(--charcoal) 0%, #3d3530 100%);
+            border-radius: 3px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-3deg);
+            box-shadow: 0 20px 50px rgba(42, 37, 32, 0.3);
+        }
+
+        .bag-label {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: var(--cream);
+            width: 80%;
+        }
+
+        .bag-label h3 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .bag-label p {
+            font-size: 0.85rem;
+            opacity: 0.8;
+        }
+
+        .features {
+            background: var(--tan);
+            padding: 5rem 2rem;
+            margin-top: 4rem;
+        }
+
+        .features-grid {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+        }
+
+        .feature {
+            text-align: center;
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 1.5rem;
+            background: var(--cream);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+        }
+
+        .feature h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.8rem;
+            font-family: 'Crimson Pro', serif;
+        }
+
+        .feature p {
+            font-size: 0.95rem;
+            color: #5a534d;
+            line-height: 1.6;
+        }
+
+        .products {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 3px;
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-card h3 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .origin {
+            color: var(--sage);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .notes {
+            font-size: 0.9rem;
+            color: #5a534d;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+
+        .price {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--rust);
+        }
+
+        .story {
+            background: var(--charcoal);
+            color: var(--cream);
+            padding: 5rem 2rem;
+            margin-top: 3rem;
+        }
+
+        .story-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .story h2 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .story p {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            opacity: 0.9;
+        }
+
+        footer {
+            background: var(--charcoal);
+            color: var(--cream);
+            padding: 3rem 2rem 2rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            font-family: 'Crimson Pro', serif;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a {
+            color: var(--cream);
+            text-decoration: none;
+            opacity: 0.8;
+            transition: opacity 0.2s;
+        }
+
+        .footer-section a:hover {
+            opacity: 1;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(249, 246, 241, 0.2);
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .hero-image {
+                height: 300px;
+            }
+
+            .coffee-bag {
+                width: 220px;
+                height: 300px;
+            }
+
+            .features-grid,
+            .products-grid,
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav">
+        <div class="logo">Ember & Ash</div>
+        <ul class="nav-links">
+            <li><a href="#coffee">Coffee</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#visit">Visit</a></li>
+            <li><a href="#wholesale">Wholesale</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div>
+                <h1>Roasted fresh in Portland since 2019</h1>
+                <p class="subtitle">We source exceptional beans from small farms and roast them in tiny batches. Nothing fancy, just really good coffee done right.</p>
+                <div class="cta-group">
+                    <a href="#" class="btn btn-primary">Shop Coffee</a>
+                    <a href="#" class="btn btn-secondary">Our Story</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="coffee-bag">
+                    <div class="bag-label">
+                        <h3>Sunbeam</h3>
+                        <p>Ethiopia / Washed</p>
+                        <p style="margin-top: 1rem; font-size: 0.75rem;">12oz</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="features-grid">
+            <div class="feature">
+                <div class="feature-icon">☕</div>
+                <h3>Small Batch</h3>
+                <p>We roast 2-3 times a week in our 15kg roaster. Your bag ships within 48 hours of roasting.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🌍</div>
+                <h3>Direct Trade</h3>
+                <p>We buy directly from farms we've visited and trust. Better for farmers, better for you.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">📦</div>
+                <h3>Free Shipping</h3>
+                <p>Orders over $35 ship free anywhere in the US. Usually arrives in 2-3 days.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="products" id="coffee">
+        <div class="section-header">
+            <h2>Current Offerings</h2>
+            <p>Roasted this week</p>
+        </div>
+        <div class="products-grid">
+            <div class="product-card">
+                <h3>Sunbeam</h3>
+                <p class="origin">Ethiopia, Guji Zone</p>
+                <p class="notes">Blueberry, jasmine, brown sugar</p>
+                <p class="price">$18</p>
+            </div>
+            <div class="product-card">
+                <h3>Campfire</h3>
+                <p class="origin">Guatemala, Huehuetenango</p>
+                <p class="notes">Chocolate, caramel, toasted almond</p>
+                <p class="price">$17</p>
+            </div>
+            <div class="product-card">
+                <h3>Nightcap</h3>
+                <p class="origin">Colombia, Tolima</p>
+                <p class="notes">Cherry, cocoa, maple syrup</p>
+                <p class="price">$16</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="story" id="about">
+        <div class="story-content">
+            <h2>Started in a garage, naturally</h2>
+            <p>Back in 2019, we were just two friends who got way too into coffee and bought a used roaster off Craigslist. What started as weekend experiments turned into something real when our friends kept asking for more.</p>
+            <p>Now we've got a small shop in Southeast Portland where we roast, pack, and ship everything ourselves. Still small, still obsessive about quality, just with slightly better equipment and a lot less sleep.</p>
+            <p>Come visit sometime. We're usually around.</p>
+        </div>
+    </section>
+
+    <section class="story" id="visit">
+        <div class="story-content">
+            <h2>Come See Us</h2>
+            <p>We're open Wednesday through Sunday, 8am to 4pm at our little shop on Division Street. Grab a cup, watch us roast, or just hang out. We've got a couple tables and decent wifi.</p>
+            <p style="margin-top: 2rem; font-size: 1.1rem;"><strong>2847 SE Division St, Portland, OR 97202</strong></p>
+        </div>
+    </section>
+
+    <section class="story" id="wholesale">
+        <div class="story-content">
+            <h2>Wholesale Program</h2>
+            <p>We work with a handful of cafes and restaurants around Portland. If you're interested in serving our coffee, shoot us an email and we'll chat about it.</p>
+            <p style="margin-top: 1.5rem;">Minimum order: 10 bags | Delivery within Portland metro area</p>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Visit Us</h4>
+                <p>2847 SE Division St<br>Portland, OR 97202</p>
+                <p style="margin-top: 1rem;">Wed-Sun, 8am-4pm</p>
+            </div>
+            <div class="footer-section">
+                <h4>Shop</h4>
+                <ul>
+                    <li><a href="#">All Coffee</a></li>
+                    <li><a href="#">Subscriptions</a></li>
+                    <li><a href="#">Gift Cards</a></li>
+                    <li><a href="#">Wholesale</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Connect</h4>
+                <ul>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">Newsletter</a></li>
+                    <li><a href="#">hello@emberandash.coffee</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Ember & Ash Coffee Co.</p>
+        </div>
+    </footer>
+</body>
+</html>
